@@ -1,0 +1,39 @@
+{% extends 'tasks/base.html' %}
+
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h2 class="card-title mb-3">Remover tarefa</h2>
+    <p class="text-muted">Digite o nome exato da tarefa que deseja remover.</p>
+
+    {% if tasks %}
+      <p>Tarefas atuais:</p>
+      <ul class="list-group list-group-flush mb-4">
+        {% for task in tasks %}
+          <li class="list-group-item">{{ task.nome }}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <div class="alert alert-info mb-4">A lista está vazia.</div>
+    {% endif %}
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <div class="mb-3">
+        <label for="nome" class="form-label">digite a task que voce deseja remover:</label>
+        <input type="text" name="nome" id="nome" class="form-control" autocomplete="off" required>
+      </div>
+
+      <div class="d-grid gap-2 d-sm-flex justify-content-sm-end">
+        <button type="submit" name="continuar2" value="s" class="btn btn-danger">
+          Remover e continuar removendo
+        </button>
+        <button type="submit" name="continuar2" value="n" class="btn btn-outline-dark">
+          Finalizar remoções e ver lista
+        </button>
+        <a href="{% url 'tasks:task_list' %}" class="btn btn-outline-secondary">Cancelar</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
