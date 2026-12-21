@@ -63,7 +63,7 @@ def remove_task(request):
         # 'continuar2' == 'n' -> finaliza remocoes; s -> continua removendo
         if request.POST.get('continuar2') == 'n':
             return redirect('tasks:task_list')
-        return redirect('remove_task')
+        return redirect('tasks:remove_task')
 
     return render(request, 'tasks/remove_task.html', {'tasks': tasks})
 
